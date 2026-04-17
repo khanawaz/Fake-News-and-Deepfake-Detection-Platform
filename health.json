@@ -1,0 +1,1 @@
+{"status":"ok","service":"ml-model","bert_loaded":true,"bert_status":"ready","deepfake_loaded":true,"deepfake_status":"missing_weights","deepfake_trained":false,"bert_model_dir":"D:\\fake-news-detection-bert\\ml_model\\saved_model","deepfake_model_dir":"D:\\fake-news-detection-bert\\ml_model\\saved_model\\deepfake"}

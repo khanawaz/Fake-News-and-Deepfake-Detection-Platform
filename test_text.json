@@ -1,0 +1,1 @@
+{"prediction":"FAKE","confidence":0.9998,"model":"bert-base-uncased","probabilities":{"fake":0.9998,"real":0.0002},"error":null}
