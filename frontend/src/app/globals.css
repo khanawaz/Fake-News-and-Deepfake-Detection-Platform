@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f1e8;
+  --foreground: #172033;
+  --card: rgba(255, 255, 255, 0.78);
+  --card-strong: rgba(255, 255, 255, 0.96);
+  --border: rgba(23, 32, 51, 0.12);
+  --muted: #6b7280;
+  --primary: #c65d2e;
+  --primary-ink: #fffaf6;
+  --secondary: #1f4e5f;
+  --accent: #e8c36a;
+  --success: #167c54;
+  --danger: #b53539;
+  --shadow: 0 20px 60px rgba(31, 78, 95, 0.15);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(232, 195, 106, 0.38), transparent 30%), radial-gradient(circle at top right, rgba(198, 93, 46, 0.18), transparent 24%), linear-gradient(135deg, #f7f1e6 0%, #eef3f7 50%, #f5e9df 100%);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; }
+::selection { background: rgba(198, 93, 46, 0.22); }
+.app-shell { min-height: 100vh; }
+.glass { background: var(--card); backdrop-filter: blur(20px); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.display-font { font-family: var(--font-display), sans-serif; }

@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String             @id @default(uuid())
+  name         String
+  email        String             @unique
+  passwordHash String
+  role         Role               @default(USER)
+  isVerified   Boolean            @default(false)
+  createdAt    DateTime           @default(now())
+  detections   DetectionHistory[]
+  tokens       Token[]
+}
+
+model DetectionHistory {
+  id              String        @id @default(uuid())
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type            DetectionType
+  inputText       String?
+  imageUrl        String?
+  result          Result
+  confidenceScore Float
+  createdAt       DateTime      @default(now())
+}
+
+model Token {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String    @unique
+  type      TokenType
+  expiresAt DateTime
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum DetectionType {
+  FAKE_NEWS
+  DEEPFAKE
+}
+
+enum Result {
+  REAL
+  FAKE
+  ERROR
+}
+
+enum TokenType {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
